@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern Idea Bank — Motif Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#171f2b;
+    --bg-panel:#1e2939;
+    --bg-card:#233043;
+    --text:#ede6d6;
+    --text-dim:#93a2b8;
+    --accent:#e8a33d;
+    --accent2:#4a9d97;
+    --accent3:#c4574a;
+    --border:#2f3c50;
+    --border-light:#3a4a61;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  /* subtle woven texture backdrop */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(232,163,61,0.02) 0px, rgba(232,163,61,0.02) 1px, transparent 1px, transparent 12px),
+      repeating-linear-gradient(-45deg, rgba(74,157,151,0.02) 0px, rgba(74,157,151,0.02) 1px, transparent 1px, transparent 12px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .app{position:relative; z-index:1; display:flex; min-height:100vh;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:10;
+    background:linear-gradient(180deg, var(--bg) 70%, transparent);
+    padding:28px 32px 14px 32px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent2);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    margin:6px 0 4px 0;
+    letter-spacing:-0.01em;
+  }
+  .sub{
+    color:var(--text-dim);
+    font-size:14px;
+    margin-bottom:18px;
+    max-width:620px;
+    line-height:1.5;
+  }
+  .searchwrap{
+    position:relative;
+    max-width:420px;
+  }
+  #search{
+    width:100%;
+    background:var(--bg-card);
+    border:1px solid var(--border-light);
+    border-radius:3px;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:10px 14px 10px 36px;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  #search:focus{border-color:var(--accent);}
+  #search::placeholder{color:var(--text-dim);}
+  .searchwrap svg{
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    stroke:var(--text-dim); width:14px; height:14px;
+  }
+  .searchmeta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    margin-top:8px;
+    min-height:14px;
+  }
+
+  /* ---------- Layout ---------- */
+  .body-grid{
+    display:flex;
+    width:100%;
+    padding:0 32px 60px 32px;
+    gap:28px;
+    align-items:flex-start;
+  }
+
+  /* ---------- Sidebar (swatch-book spine tabs) ---------- */
+  .sidebar{
+    width:260px;
+    flex-shrink:0;
+    position:sticky;
+    top:150px;
+    max-height:calc(100vh - 170px);
+    overflow-y:auto;
+    padding-right:6px;
+    border-right:1px dashed var(--border-light);
+  }
+  .sidebar::-webkit-scrollbar{width:5px;}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--border-light); border-radius:3px;}
+  .cat-tab{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    padding:9px 10px;
+    margin-bottom:2px;
+    border-radius:3px;
+    cursor:pointer;
+    font-size:13.5px;
+    color:var(--text-dim);
+    border-left:2px solid transparent;
+    transition:background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .cat-tab:hover{background:var(--bg-card); color:var(--text);}
+  .cat-tab.active{
+    background:var(--bg-card);
+    color:var(--accent);
+    border-left:2px solid var(--accent);
+    font-weight:500;
+  }
+  .cat-tab .n{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--text-dim);
+    opacity:.7;
+  }
+
+  /* ---------- Main panel ---------- */
+  .main{flex:1; min-width:0;}
+  .cat-header{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin:4px 0 4px 0;
+    flex-wrap:wrap;
+  }
+  .cat-header h2{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+    color:var(--text);
+  }
+  .cat-header .count{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--accent2);
+    background:rgba(74,157,151,0.12);
+    padding:3px 8px;
+    border-radius:20px;
+  }
+  .cat-desc{
+    color:var(--text-dim);
+    font-size:13px;
+    margin:4px 0 22px 0;
+  }
+
+  /* theme cards = swatch tags */
+  .theme-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:14px;
+  }
+  .theme-card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:14px 16px 16px 16px;
+    position:relative;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .theme-card:hover{border-color:var(--border-light); transform:translateY(-1px);}
+  .theme-card::before{
+    /* notch like a fabric swatch tag */
+    content:"";
+    position:absolute; top:0; left:16px;
+    width:16px; height:6px;
+    background:var(--bg);
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    border-radius:0 0 4px 4px;
+  }
+  .theme-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--text-dim);
+    letter-spacing:.06em;
+  }
+  .theme-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .theme-name{
+    font-family:'Fraunces',serif;
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--text);
+    margin:2px 0 10px 0;
+  }
+  .copy-btn{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    background:transparent;
+    border:1px solid var(--border-light);
+    color:var(--text-dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    padding:4px 8px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+    margin-top:1px;
+  }
+  .copy-btn:hover{border-color:var(--accent); color:var(--accent);}
+  .copy-btn svg{width:11px; height:11px; stroke:currentColor;}
+  .copy-btn.copied{border-color:var(--accent2); color:var(--accent2); background:rgba(74,157,151,0.12);}
+  .items{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .chip{
+    font-size:12px;
+    color:var(--text);
+    background:rgba(237,230,214,0.06);
+    border:1px solid var(--border-light);
+    padding:4px 9px;
+    border-radius:20px;
+    line-height:1.2;
+  }
+  .chip.mark{
+    background:rgba(232,163,61,0.16);
+    border-color:rgba(232,163,61,0.4);
+    color:var(--accent);
+  }
+  .theme-card.mark{border-color:var(--accent);}
+
+  mark{
+    background:none;
+    color:var(--accent);
+    font-weight:600;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:12px;
+    padding:30px 0 10px 0;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:860px){
+    .body-grid{flex-direction:column;}
+    .sidebar{
+      width:100%; position:relative; top:0; max-height:none;
+      border-right:none; border-bottom:1px dashed var(--border-light);
+      display:flex; flex-wrap:wrap; gap:4px; padding-bottom:14px;
+    }
+    .cat-tab{width:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="width:100%;">
+    <div class="topbar">
+      <div class="eyebrow"><span class="dot"></span> MOTIF REFERENCE · SURFACE &amp; TEXTILE PATTERN</div>
+      <h1>Pattern Idea Bank</h1>
+      <div class="sub">30 categories, 15 themes each, 3–5 motif items per theme — a browsable swatch box for seamless pattern design. Search across everything, or work category by category.</div>
+      <div class="searchwrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search" type="text" placeholder="Search categories, themes, or motifs…" autocomplete="off">
+      </div>
+      <div class="searchmeta" id="searchmeta"></div>
+    </div>
+
+    <div class="body-grid">
+      <div class="sidebar" id="sidebar"></div>
+      <div class="main" id="main"></div>
+    </div>
+
+    <footer>31 categories · 465 themes · ~1,960 motif ideas · built for repeats, ditsy fillers, and hero placements</footer>
+  </div>
+</div>
+
+<script>
+const DATA = [
+{c:"Ocean & Marine", d:"Tides, sailors, and everything below the surface.", t:[
+  ["Marine Life",["Fish","Seahorses","Jellyfish","Sea Turtles","Starfish"]],
+  ["Shells & Coral",["Scallop Shells","Conch Shells","Branch Coral","Fan Coral","Sea Urchins"]],
+  ["Waves & Water",["Rolling Waves","Ripples","Foam Dots","Whirlpools"]],
+  ["Beach & Coast",["Palm Leaves","Driftwood","Sand Dollars","Beach Grass"]],
+  ["Nautical Objects",["Anchors","Sailboats","Rope Knots","Lighthouses"]],
+  ["Deep Sea Creatures",["Octopus","Anglerfish","Squid","Whale","Manta Ray"]],
+  ["Coral Reef",["Clownfish","Sea Anemone","Reef Fish","Sea Sponge"]],
+  ["Tide Pool",["Crabs","Barnacles","Sea Snails","Sea Stars"]],
+  ["Sailor Life",["Sailor Knots","Compass","Ship Wheel","Life Ring"]],
+  ["Mermaid Fantasy",["Mermaid Tails","Pearls","Tridents","Sea Glass"]],
+  ["Fishing",["Fishing Nets","Hooks","Buoys","Lobster Traps"]],
+  ["Island Life",["Coconuts","Tiki Masks","Hammocks","Surfboards"]],
+  ["Underwater Plants",["Seaweed","Kelp","Sea Grass","Anemones"]],
+  ["Ocean Weather",["Sea Foam","Storm Clouds","Rainbows","Sun Glints"]],
+  ["Vintage Nautical",["Old Maps","Compass Rose","Sailing Ship","Porthole"]]
+]},
+{c:"Botanical Garden", d:"Cultivated blooms, leaves, and the tools that tend them.", t:[
+  ["Flowers",["Roses","Daisies","Tulips","Peonies","Wildflowers"]],
+  ["Leaves",["Fern Fronds","Monstera Leaves","Eucalyptus","Ivy Vines"]],
+  ["Fruits & Berries",["Cherries","Strawberries","Lemons","Grapes"]],
+  ["Garden Tools",["Watering Cans","Trowels","Sun Hats","Terracotta Pots"]],
+  ["Pollinators",["Butterflies","Bees","Hummingbirds","Dragonflies","Ladybugs"]],
+  ["Herbs",["Basil","Mint","Lavender","Rosemary"]],
+  ["Succulents",["Echeveria","Aloe","Jade Plant","Cactus"]],
+  ["Vines & Climbers",["Grapevines","Wisteria","Morning Glory","Clematis"]],
+  ["Garden Structures",["Trellis","Arbors","Fences","Birdhouses"]],
+  ["Seeds & Pods",["Seed Packets","Pods","Acorns","Pinecones"]],
+  ["Greenhouse",["Potted Plants","Glass Panes","Watering Hose"]],
+  ["Cottage Garden",["Hollyhocks","Foxglove","Cosmos","Sweet Peas"]],
+  ["Botanical Illustration",["Leaf Studies","Root Sketches","Pressed Flowers"]],
+  ["Bird & Garden",["Robins","Sparrows","Birdbaths","Feeders"]],
+  ["Fruit Orchard",["Apples","Pears","Peaches","Plums"]]
+]},
+{c:"Desert", d:"Dry heat, spines, and southwest geometry.", t:[
+  ["Cacti & Succulents",["Saguaro","Barrel Cactus","Prickly Pear","Aloe"]],
+  ["Desert Wildlife",["Roadrunners","Lizards","Scorpions","Coyotes","Snakes"]],
+  ["Landscape Elements",["Sand Dunes","Rock Formations","Mesas","Tumbleweeds"]],
+  ["Southwest Motifs",["Arrows","Feathers","Diamonds","Sun Symbols"]],
+  ["Night Sky",["Crescent Moons","Stars","Cactus Silhouettes"]],
+  ["Desert Flowers",["Desert Marigold","Yucca Bloom","Ocotillo","Cactus Flower"]],
+  ["Adobe & Architecture",["Adobe Houses","Terracotta Tiles","Arches"]],
+  ["Native Patterns",["Zigzags","Chevrons","Woven Textures"]],
+  ["Desert Sky",["Sunsets","Heat Shimmer","Vultures"]],
+  ["Camping & Trail",["Tents","Campfires","Boots","Canteens"]],
+  ["Reptiles",["Iguanas","Geckos","Horned Toads","Rattlesnakes"]],
+  ["Desert Birds",["Quail","Hawks","Owls","Vultures"]],
+  ["Dry Riverbeds",["Cracked Earth","Canyon Walls","Dry Wash"]],
+  ["Water in Desert",["Oasis Palms","Watering Holes","Cactus Water"]],
+  ["Mexican Desert",["Sombreros","Agave","Skulls","Papel Picado"]]
+]},
+{c:"Celestial & Space", d:"Orbits, constellations, and cosmic myth.", t:[
+  ["Planets & Moons",["Saturn Rings","Earth","Moon Phases","Mars"]],
+  ["Stars & Galaxies",["Shooting Stars","Star Clusters","Spiral Galaxies","Constellations"]],
+  ["Space Objects",["Rockets","Astronauts","Satellites","UFOs"]],
+  ["Sky Elements",["Clouds","Sun Rays","Comets","Meteor Trails"]],
+  ["Mythical Sky",["Zodiac Symbols","Sun Faces","Moon Faces","Cosmic Dust"]],
+  ["Solar System",["Sun","Asteroids","Orbits","Rings"]],
+  ["Night Sky Creatures",["Owls","Bats","Foxes","Cats"]],
+  ["Space Travel",["Space Shuttles","Space Stations","Landers"]],
+  ["Cosmic Patterns",["Nebula Swirls","Star Bursts","Orbit Lines"]],
+  ["Alien World",["Aliens","Flying Saucers","Alien Plants"]],
+  ["Dreamy Sky",["Clouds","Rainbows","Sun Rays","Stars"]],
+  ["Time & Space",["Clocks","Hourglasses","Portals"]],
+  ["Astrology",["Zodiac Wheel","Tarot Stars","Crystal Balls"]],
+  ["Fantasy Space",["Space Unicorns","Star Dust","Cosmic Cats"]],
+  ["Retro Space",["60s Rockets","Space Robots","Vintage Satellites"]]
+]},
+{c:"Woodland Forest", d:"Pines, moss, and the animals underfoot.", t:[
+  ["Trees & Plants",["Pine Trees","Oak Leaves","Mushrooms","Ferns","Acorns"]],
+  ["Forest Animals",["Foxes","Deer","Owls","Squirrels","Rabbits"]],
+  ["Forest Floor",["Pinecones","Fallen Leaves","Moss","Twigs"]],
+  ["Woodland Magic",["Fairy Houses","Toadstools","Fireflies","Lanterns"]],
+  ["Seasonal Touches",["Snowflakes","Autumn Leaves","Spring Buds","Berries"]],
+  ["Birds of the Forest",["Woodpeckers","Robins","Blue Jays","Chickadees"]],
+  ["Woodland Creatures",["Hedgehogs","Raccoons","Badgers","Chipmunks"]],
+  ["Tree Details",["Bark Texture","Tree Rings","Branches","Roots"]],
+  ["Forest Bugs",["Beetles","Snails","Caterpillars","Spiders"]],
+  ["Camping in the Woods",["Tents","Lanterns","Campfires","Backpacks"]],
+  ["Woodland Flowers",["Wood Violets","Trilliums","Bluebells"]],
+  ["Storybook Forest",["Gnomes","Woodland Elves","Talking Animals"]],
+  ["Mushroom Varieties",["Toadstools","Puffballs","Chanterelles","Morels"]],
+  ["Forest Streams",["Rocks","Ripples","Fish","Reeds"]],
+  ["Winter Forest",["Snow-Capped Trees","Icicles","Deer Tracks"]]
+]},
+{c:"Tropical Jungle", d:"Dense canopy, exotic bloom, humid color.", t:[
+  ["Tropical Foliage",["Monstera","Banana Leaves","Palm Fronds","Ferns"]],
+  ["Exotic Flowers",["Hibiscus","Bird of Paradise","Orchids","Plumeria"]],
+  ["Jungle Animals",["Toucans","Parrots","Tigers","Monkeys","Sloths"]],
+  ["Fruits",["Pineapples","Mangoes","Bananas","Papayas"]],
+  ["Insects & Reptiles",["Butterflies","Frogs","Geckos","Beetles"]],
+  ["Tropical Birds",["Flamingos","Macaws","Hummingbirds"]],
+  ["Waterfalls & Rivers",["Waterfalls","Rocks","Lily Pads","Ferns"]],
+  ["Tiki & Island",["Tiki Masks","Totems","Bamboo","Grass Skirts"]],
+  ["Jungle Vines",["Lianas","Climbing Plants","Hanging Vines"]],
+  ["Big Cats",["Tigers","Leopards","Jaguars","Panthers"]],
+  ["Rainforest Canopy",["Treetops","Sunbeams","Mist"]],
+  ["Safari Meets Jungle",["Elephants","Snakes","Orangutans"]],
+  ["Tropical Patterns",["Palm Silhouettes","Leaf Prints","Botanical Stripes"]],
+  ["Exotic Fruit Stand",["Coconuts","Dragonfruit","Passionfruit"]],
+  ["Jungle Nightlife",["Fireflies","Moths","Owls","Stars"]]
+]},
+{c:"Farm & Countryside", d:"Barnyards, harvests, and rural rhythm.", t:[
+  ["Farm Animals",["Cows","Pigs","Chickens","Sheep","Goats"]],
+  ["Farm Buildings",["Barns","Silos","Windmills","Fences"]],
+  ["Crops & Produce",["Corn","Wheat","Pumpkins","Sunflowers"]],
+  ["Farm Tools",["Pitchforks","Rakes","Watering Cans","Wheelbarrows"]],
+  ["Farmers Market",["Baskets","Crates","Signs","Produce Stands"]],
+  ["Barnyard Birds",["Roosters","Hens","Ducks","Geese"]],
+  ["Vegetable Garden",["Carrots","Tomatoes","Peas","Cabbages"]],
+  ["Country Life",["Rocking Chairs","Quilts","Mason Jars","Clotheslines"]],
+  ["Tractors & Vehicles",["Tractors","Wagons","Trucks"]],
+  ["Orchard",["Apple Trees","Ladders","Baskets","Fruit"]],
+  ["Bees & Honey",["Beehives","Honeycombs","Bees","Flowers"]],
+  ["Rustic Kitchen",["Bread Loaves","Pies","Milk Jugs","Eggs"]],
+  ["Pasture Scenes",["Rolling Hills","Fences","Grazing Animals"]],
+  ["Seasonal Farm",["Hay Bales","Scarecrows","Pumpkin Patches"]],
+  ["Country Florals",["Sunflowers","Daisies","Wheat Sprigs"]]
+]},
+{c:"Batik & Indonesian Traditional", d:"Wax-resist motifs and Javanese heritage forms.", t:[
+  ["Batik Motifs",["Parang","Kawung","Mega Mendung","Sido Mukti"]],
+  ["Wayang & Culture",["Wayang Kulit Figures","Gunungan","Keris"]],
+  ["Javanese Florals",["Bunga Melati","Bunga Kenanga","Sulur Daun"]],
+  ["Sacred Symbols",["Lotus","Garuda","Naga Dragon","Sun Motifs"]],
+  ["Geometric Batik",["Ceplok","Nitik","Truntum","Lereng"]],
+  ["Temple & Architecture",["Borobudur Reliefs","Candi Silhouettes","Pillars"]],
+  ["Indonesian Wildlife",["Komodo Dragon","Peacock","Elephant","Tiger"]],
+  ["Traditional Textiles",["Songket Motifs","Ikat Patterns","Tenun Weaves"]],
+  ["Nature in Batik",["Bamboo","Rice Paddies","Coconut Trees"]],
+  ["Regional Batik Styles",["Batik Solo","Batik Pekalongan","Batik Cirebon"]],
+  ["Ceremonial Motifs",["Wedding Symbols","Blessing Icons","Offerings"]],
+  ["Shadow & Silhouette",["Wayang Shadows","Silhouetted Figures"]],
+  ["Spice Island Motifs",["Cloves","Nutmeg","Pepper Vines"]],
+  ["Court Batik",["Royal Crests","Palace Patterns","Gold Accents"]],
+  ["Modern Batik Fusion",["Abstract Batik Waves","Contemporary Florals"]]
+]},
+{c:"Geometric Abstract", d:"Shapes, grids, and optical rhythm.", t:[
+  ["Basic Shapes",["Circles","Triangles","Squares","Hexagons"]],
+  ["Line Patterns",["Stripes","Zigzags","Chevrons","Waves"]],
+  ["Grid Systems",["Checkerboards","Plaid","Grids","Lattices"]],
+  ["Op Art",["Optical Illusions","Spirals","Concentric Circles"]],
+  ["Abstract Blobs",["Organic Shapes","Blob Forms","Free Curves"]],
+  ["Tessellations",["Interlocking Shapes","Honeycomb","Diamond Tiles"]],
+  ["Color Blocks",["Solid Blocks","Gradient Blocks","Overlapping Shapes"]],
+  ["Dots & Circles",["Polka Dots","Rings","Bubbles","Orbs"]],
+  ["Angular Forms",["Arrows","Triangles","Sharp Edges"]],
+  ["Symmetry Patterns",["Mandalas","Kaleidoscope Shapes","Mirror Motifs"]],
+  ["Minimalist Lines",["Single Lines","Curves","Dashes"]],
+  ["3D Illusions",["Cubes","Isometric Shapes","Stairs"]],
+  ["Retro Geometric",["70s Shapes","Sunburst","Rainbow Arcs"]],
+  ["Fractal Patterns",["Spirals","Branching Lines","Repeating Shapes"]],
+  ["Architectural Geometry",["Arches","Columns","Angular Buildings"]]
+]},
+{c:"Floral Classic", d:"Blooms in every scale, from ditsy to statement.", t:[
+  ["Roses",["Rosebuds","Full Blooms","Rose Vines"]],
+  ["Wildflower Meadow",["Daisies","Poppies","Cornflowers","Buttercups"]],
+  ["Garden Blooms",["Peonies","Ranunculus","Dahlias"]],
+  ["Floral Bouquets",["Tied Bouquets","Wildflower Bunches"]],
+  ["Ditsy Florals",["Tiny Blossoms","Small Sprigs","Scattered Petals"]],
+  ["Large-Scale Florals",["Oversized Blooms","Statement Flowers"]],
+  ["Floral Borders",["Garlands","Wreaths","Vine Borders"]],
+  ["Spring Florals",["Tulips","Daffodils","Crocuses"]],
+  ["Summer Florals",["Sunflowers","Zinnias","Marigolds"]],
+  ["Vintage Florals",["Antique Roses","Faded Blooms","Botanical Prints"]],
+  ["Tropical Florals",["Hibiscus","Orchids","Plumeria"]],
+  ["Pressed Flowers",["Flat Blooms","Herbarium Style"]],
+  ["Floral & Foliage Mix",["Leaves with Blooms","Greenery Accents"]],
+  ["Watercolor Florals",["Soft Blooms","Blended Petals"]],
+  ["Field Florals",["Lavender Fields","Wheat with Poppies"]]
+]},
+{c:"Kitchen & Cottage", d:"Baking, pantry, and farmhouse comfort.", t:[
+  ["Baking",["Bread Loaves","Rolling Pins","Pies","Cookies"]],
+  ["Kitchenware",["Teapots","Cups","Ladles","Whisks"]],
+  ["Fruits & Veggies",["Tomatoes","Lemons","Peppers","Onions"]],
+  ["Herbs & Spices",["Cinnamon Sticks","Chili Peppers","Herb Bundles"]],
+  ["Preserves",["Jam Jars","Pickles","Honey Jars"]],
+  ["Cottagecore Elements",["Gingham","Lace","Wildflowers"]],
+  ["Farmhouse Table",["Bread Baskets","Fruit Bowls","Cutting Boards"]],
+  ["Coffee & Tea",["Coffee Cups","Tea Pots","Coffee Beans"]],
+  ["Vintage Appliances",["Retro Stoves","Mixers","Toasters"]],
+  ["Pantry Items",["Flour Sacks","Spice Jars","Mason Jars"]],
+  ["Country Dining",["Table Settings","Napkins","Candles"]],
+  ["Bread & Grains",["Wheat Sheaves","Bread Loaves","Rolls"]],
+  ["Sweet Treats",["Cakes","Cupcakes","Pies"]],
+  ["Garden-to-Table",["Baskets of Vegetables","Fresh Herbs"]],
+  ["Cozy Cottage",["Fireplaces","Quilts","Knitting Needles"]]
+]},
+{c:"Autumn & Harvest", d:"Turning leaves and the gathered season.", t:[
+  ["Fall Leaves",["Maple Leaves","Oak Leaves","Birch Leaves"]],
+  ["Pumpkins & Gourds",["Pumpkins","Squash","Gourds"]],
+  ["Harvest Foods",["Apples","Corn","Wheat Sheaves"]],
+  ["Woodland Autumn",["Acorns","Pinecones","Mushrooms"]],
+  ["Cozy Autumn",["Sweaters","Scarves","Mugs of Cider"]],
+  ["Autumn Critters",["Squirrels","Hedgehogs","Owls"]],
+  ["Thanksgiving Motifs",["Turkeys","Cornucopias","Fall Wreaths"]],
+  ["Spice & Warmth",["Cinnamon","Cloves","Nutmeg"]],
+  ["Orchard Harvest",["Apple Baskets","Ladders","Cider Presses"]],
+  ["Fall Florals",["Chrysanthemums","Sunflowers","Marigolds"]],
+  ["Halloween Accents",["Jack-o-Lanterns","Bats","Spiders"]],
+  ["Autumn Sky",["Migrating Birds","Golden Sunsets"]],
+  ["Vineyard Harvest",["Grapes","Wine Barrels","Vines"]],
+  ["Rustic Textures",["Burlap","Wood Grain","Wicker"]],
+  ["Scarecrows & Fields",["Scarecrows","Hay Bales","Cornfields"]]
+]},
+{c:"Winter Wonderland", d:"Snow, frost, and fireside icons.", t:[
+  ["Snowflakes",["Simple Snowflakes","Ornate Crystals","Snow Clusters"]],
+  ["Winter Trees",["Pine Trees","Snow-Capped Branches","Bare Trees"]],
+  ["Winter Animals",["Foxes","Deer","Owls","Rabbits"]],
+  ["Holiday Icons",["Ornaments","Gift Boxes","Stockings","Bells"]],
+  ["Cozy Winter",["Mittens","Scarves","Hot Cocoa Mugs"]],
+  ["Arctic Animals",["Polar Bears","Penguins","Seals"]],
+  ["Snow Scenes",["Snowmen","Sleds","Snow Drifts"]],
+  ["Winter Sports",["Skis","Ice Skates","Sleds"]],
+  ["Nordic Motifs",["Stars","Reindeer","Snowflake Borders"]],
+  ["Icicles & Frost",["Icicles","Frost Patterns","Ice Crystals"]],
+  ["Candlelight Winter",["Candles","Lanterns","Fireplaces"]],
+  ["Winter Birds",["Cardinals","Chickadees","Snowy Owls"]],
+  ["Christmas Botanicals",["Holly","Pine Sprigs","Mistletoe"]],
+  ["Northern Lights",["Aurora Waves","Star Fields"]],
+  ["Cabin Life",["Log Cabins","Wood Stoves","Blankets"]]
+]},
+{c:"Spring Bloom", d:"New growth, baby animals, soft weather.", t:[
+  ["Spring Flowers",["Tulips","Daffodils","Crocuses","Hyacinths"]],
+  ["Baby Animals",["Bunnies","Lambs","Chicks","Ducklings"]],
+  ["Butterflies & Bees",["Butterflies","Bees","Ladybugs"]],
+  ["Rain & Rainbows",["Raindrops","Rainbows","Umbrellas"]],
+  ["Blossoming Trees",["Cherry Blossoms","Apple Blossoms","Magnolia"]],
+  ["Garden Awakening",["Sprouting Bulbs","Seedlings","Watering Cans"]],
+  ["Easter Motifs",["Eggs","Bunnies","Baskets"]],
+  ["Fresh Greens",["New Leaves","Grass Blades","Ferns"]],
+  ["Spring Birds",["Robins","Bluebirds","Sparrows"]],
+  ["Meadow Life",["Wildflowers","Buzzing Bees","Fluttering Moths"]],
+  ["Pastel Florals",["Soft Pinks","Lavender Blooms","Baby Blue Flowers"]],
+  ["Garden Tools",["Trowels","Gloves","Seed Packets"]],
+  ["Spring Showers",["Clouds","Puddles","Rain Boots"]],
+  ["Nesting Birds",["Bird Nests","Eggs","Twigs"]],
+  ["Fresh Herbs",["Mint","Basil","Chives"]]
+]},
+{c:"Summer Fiesta", d:"Heat, poolside color, and holiday motion.", t:[
+  ["Beach Fun",["Beach Balls","Sunglasses","Flip Flops"]],
+  ["Ice Cream & Treats",["Ice Cream Cones","Popsicles","Lemonade"]],
+  ["Summer Fruits",["Watermelon","Pineapple","Peaches","Berries"]],
+  ["Picnic Time",["Picnic Baskets","Blankets","Sandwiches"]],
+  ["Pool Party",["Pool Floats","Beach Balls","Sunscreen"]],
+  ["Summer Flowers",["Sunflowers","Hibiscus","Daisies"]],
+  ["Camping Trips",["Tents","Campfires","Marshmallows"]],
+  ["Road Trip",["Cars","Maps","Suitcases"]],
+  ["Fireworks & Celebration",["Fireworks","Sparklers","Flags"]],
+  ["Garden Party",["String Lights","Lanterns","Bunting"]],
+  ["Tropical Drinks",["Cocktails","Coconuts","Straws"]],
+  ["Sunny Skies",["Sun","Clouds","Rainbows"]],
+  ["Summer Bugs",["Fireflies","Dragonflies","Ladybugs"]],
+  ["Farmers Market Summer",["Fresh Produce","Flower Bouquets"]],
+  ["Beach Wildlife",["Seagulls","Crabs","Starfish"]]
+]},
+{c:"Safari & Savanna", d:"Grassland herds and golden-hour scenes.", t:[
+  ["Big Five",["Lions","Elephants","Rhinos","Leopards","Buffalo"]],
+  ["Savanna Trees",["Acacia Trees","Baobab Trees"]],
+  ["Herd Animals",["Zebras","Giraffes","Wildebeest","Antelope"]],
+  ["Safari Gear",["Binoculars","Safari Hats","Jeeps"]],
+  ["Birds of the Savanna",["Ostriches","Flamingos","Vultures"]],
+  ["Grassland Scenes",["Tall Grass","Sunsets","Watering Holes"]],
+  ["Predators",["Lions","Cheetahs","Hyenas"]],
+  ["African Patterns",["Tribal Prints","Geometric Borders"]],
+  ["Safari Sunsets",["Orange Skies","Silhouettes","Acacia Trees"]],
+  ["Reptiles of the Savanna",["Crocodiles","Snakes","Tortoises"]],
+  ["Watering Hole",["Hippos","Elephants","Birds"]],
+  ["Elephant Family",["Elephants","Calves","Herds"]],
+  ["Wild Cats",["Lions","Leopards","Cheetahs"]],
+  ["African Masks & Art",["Tribal Masks","Beadwork Patterns"]],
+  ["Migration Scenes",["Wildebeest Herds","River Crossings"]]
+]},
+{c:"Arctic & Polar", d:"Ice fields, aurora, and cold-water wildlife.", t:[
+  ["Polar Animals",["Polar Bears","Arctic Foxes","Seals"]],
+  ["Penguins",["Emperor Penguins","Baby Penguins","Penguin Colonies"]],
+  ["Ice & Snow",["Icebergs","Snowdrifts","Glaciers"]],
+  ["Northern Lights",["Aurora Borealis","Star Fields"]],
+  ["Arctic Birds",["Snowy Owls","Puffins","Arctic Terns"]],
+  ["Winter Survival",["Igloos","Fur Coats","Sleds"]],
+  ["Sea Ice Life",["Walruses","Narwhals","Orcas"]],
+  ["Nordic Folklore",["Yetis","Ice Spirits","Snow Queens"]],
+  ["Frost Patterns",["Ice Crystals","Frosted Windows"]],
+  ["Tundra Life",["Reindeer","Arctic Hares","Musk Oxen"]],
+  ["Cold Ocean",["Whales","Icebergs","Waves"]],
+  ["Inuit Motifs",["Sled Dogs","Kayaks","Totems"]],
+  ["Snowy Landscapes",["Mountains","Snowfields","Pine Trees"]],
+  ["Winter Constellations",["Stars","Moon","Snowflakes"]],
+  ["Arctic Expedition",["Ships","Explorers","Flags"]]
+]},
+{c:"Mountain & Alpine", d:"Peaks, pines, and highland texture.", t:[
+  ["Peaks & Ranges",["Snow-Capped Peaks","Rolling Hills","Cliffs"]],
+  ["Alpine Wildlife",["Mountain Goats","Eagles","Marmots"]],
+  ["Forest & Pines",["Pine Trees","Spruce","Fir"]],
+  ["Alpine Flowers",["Edelweiss","Gentian","Alpine Roses"]],
+  ["Hiking Gear",["Backpacks","Boots","Walking Sticks"]],
+  ["Mountain Lakes",["Reflective Lakes","Rocks","Reeds"]],
+  ["Cabin Life",["Log Cabins","Chimneys","Wood Piles"]],
+  ["Winter Alpine",["Skis","Snowboards","Chalets"]],
+  ["Rock & Cliff",["Boulders","Cliffsides","Cairns"]],
+  ["Alpine Birds",["Eagles","Hawks","Ptarmigan"]],
+  ["Mountain Trails",["Paths","Signposts","Bridges"]],
+  ["Highland Patterns",["Tartan","Plaid","Woolen Textures"]],
+  ["Star-filled Alpine Sky",["Stars","Moon","Mountain Silhouettes"]],
+  ["Glacier & Ice",["Glaciers","Ice Caves","Crevasses"]],
+  ["Mountain Villages",["Cottages","Bell Towers","Cobblestone Paths"]]
+]},
+{c:"Coastal Nautical", d:"Harbors, stripes, and salt-worn charm.", t:[
+  ["Lighthouses & Coast",["Lighthouses","Cliffs","Coastal Rocks"]],
+  ["Sailing",["Sailboats","Sails","Ropes"]],
+  ["Coastal Birds",["Seagulls","Pelicans","Terns"]],
+  ["Beach Elements",["Sand Dollars","Shells","Driftwood"]],
+  ["Nautical Flags",["Signal Flags","Pennants","Buoys"]],
+  ["Harbor Scenes",["Docks","Boats","Fishing Nets"]],
+  ["Ocean Waves",["Crashing Waves","Foam","Ripples"]],
+  ["Vintage Sailor",["Anchors","Compasses","Ship Wheels"]],
+  ["Coastal Cottages",["Beach Houses","Shutters","Porches"]],
+  ["Stripes & Nautical Patterns",["Navy Stripes","Rope Borders"]],
+  ["Sea Charts",["Old Maps","Compass Roses","Coordinates"]],
+  ["Fishing Village",["Fishing Boats","Nets","Lobster Traps"]],
+  ["Marine Knots",["Sailor Knots","Rope Coils"]],
+  ["Coastal Sunsets",["Orange Skies","Silhouetted Boats"]],
+  ["Yacht Club",["Yachts","Flags","Life Preservers"]]
+]},
+{c:"Fairy Tale & Fantasy", d:"Enchanted worlds, myth, and magic objects.", t:[
+  ["Magical Creatures",["Unicorns","Dragons","Fairies","Griffins"]],
+  ["Enchanted Forest",["Glowing Mushrooms","Fairy Lights","Ancient Trees"]],
+  ["Castles & Kingdoms",["Castles","Towers","Flags"]],
+  ["Storybook Characters",["Princesses","Knights","Wizards"]],
+  ["Fairy Gardens",["Tiny Doors","Toadstool Houses","Fairy Dust"]],
+  ["Mythical Beasts",["Phoenixes","Mermaids","Pegasus"]],
+  ["Magic Objects",["Wands","Potions","Crystal Balls"]],
+  ["Storybook Patterns",["Once Upon a Time Motifs","Scrolls"]],
+  ["Enchanted Gardens",["Rose Vines","Glowing Flowers"]],
+  ["Wizardry",["Spellbooks","Cauldrons","Stars"]],
+  ["Fairy Wings & Sparkle",["Wings","Glitter Dust","Stars"]],
+  ["Whimsical Woodland",["Talking Animals","Cozy Cottages"]],
+  ["Dragons & Knights",["Dragons","Swords","Shields"]],
+  ["Moonlit Fantasy",["Crescent Moons","Star Trails"]],
+  ["Storybook Flowers",["Oversized Blooms","Talking Flowers"]]
+]},
+{c:"Vintage Damask", d:"Scrollwork, brocade, and old-world ornament.", t:[
+  ["Classic Damask Motifs",["Scrolling Vines","Fleur-de-lis","Medallions"]],
+  ["Baroque Elements",["Ornate Frames","Filigree","Curls"]],
+  ["Victorian Florals",["Roses","Lace Borders","Ribbons"]],
+  ["Royal Emblems",["Crests","Crowns","Shields"]],
+  ["Brocade Patterns",["Woven Textures","Rich Motifs"]],
+  ["Antique Wallpaper Style",["Stripes with Florals","Medallions"]],
+  ["Ornamental Borders",["Scrollwork","Corner Flourishes"]],
+  ["Tapestry Motifs",["Woven Scenes","Botanical Tapestry"]],
+  ["Gilded Accents",["Gold Filigree","Ornamental Swirls"]],
+  ["French Rococo",["Shell Motifs","Curling Vines"]],
+  ["Heraldic Patterns",["Coats of Arms","Banners"]],
+  ["Classic Stripes",["Damask Stripes","Pinstripe Florals"]],
+  ["Antique Lace",["Lace Doilies","Crochet Patterns"]],
+  ["Renaissance Motifs",["Acanthus Leaves","Urns"]],
+  ["Elegant Medallions",["Ovals","Cameos","Wreaths"]]
+]},
+{c:"Art Deco", d:"Fan shapes, gilded lines, jazz-age glamour.", t:[
+  ["Geometric Fans",["Sunburst Fans","Radiating Lines"]],
+  ["Deco Florals",["Stylized Roses","Lilies","Fan-shaped Petals"]],
+  ["Skyscraper Motifs",["Angular Buildings","Stepped Forms"]],
+  ["Deco Borders",["Zigzag Borders","Chevron Trim"]],
+  ["Gatsby Glamour",["Feathers","Pearls","Champagne Glasses"]],
+  ["Metallic Accents",["Gold Lines","Silver Diamonds"]],
+  ["Fan & Shell Shapes",["Peacock Fans","Scallop Shells"]],
+  ["Streamline Motifs",["Speed Lines","Curved Forms"]],
+  ["Deco Animals",["Stylized Peacocks","Gazelles","Greyhounds"]],
+  ["Symmetrical Medallions",["Sunburst Circles","Diamond Centers"]],
+  ["Jazz Age Icons",["Musical Notes","Dancers","Martini Glasses"]],
+  ["Egyptian Revival",["Scarab Beetles","Pyramids","Lotus Motifs"]],
+  ["Deco Typography Shapes",["Letter-inspired Forms","Bold Lines"]],
+  ["Stepped Patterns",["Ziggurat Shapes","Layered Lines"]],
+  ["Luxury Motifs",["Diamonds","Feathers","Champagne Coupes"]]
+]},
+{c:"Boho Chic", d:"Macrame, earth tones, and free-spirit texture.", t:[
+  ["Macrame & Textures",["Knots","Fringe","Woven Textures"]],
+  ["Desert Boho",["Cacti","Feathers","Arrows"]],
+  ["Mandalas",["Round Mandalas","Sun Medallions"]],
+  ["Dreamcatchers",["Feathers","Beads","Woven Circles"]],
+  ["Earthy Florals",["Wildflowers","Dried Blooms"]],
+  ["Ethnic Prints",["Ikat Patterns","Tribal Motifs"]],
+  ["Boho Birds",["Feathers","Peacocks","Owls"]],
+  ["Tassels & Fringe",["Tassels","Pom-poms","Fringe Trim"]],
+  ["Terracotta Tones",["Clay Pots","Warm Earth Motifs"]],
+  ["Boho Sun & Moon",["Suns","Moons","Stars"]],
+  ["Woven Baskets",["Basket Weave Patterns","Rattan Textures"]],
+  ["Layered Rugs",["Kilim Patterns","Layered Textiles"]],
+  ["Boho Botanicals",["Palm Leaves","Pampas Grass"]],
+  ["Free Spirit Symbols",["Feathers","Arrows","Beads"]],
+  ["Vintage Boho Florals",["Faded Blooms","Paisley Mix"]]
+]},
+{c:"Japanese Traditional", d:"Sakura, waves, and seasonal restraint.", t:[
+  ["Cherry Blossoms",["Sakura Branches","Falling Petals"]],
+  ["Waves & Water",["Seigaiha Waves","Ripples"]],
+  ["Koi & Fish",["Koi Fish","Goldfish","Water Lilies"]],
+  ["Cranes & Birds",["Cranes","Sparrows","Herons"]],
+  ["Bamboo & Pine",["Bamboo Stalks","Pine Branches"]],
+  ["Fans & Umbrellas",["Folding Fans","Paper Umbrellas"]],
+  ["Kimono Motifs",["Obi Patterns","Kimono Sleeves"]],
+  ["Mount Fuji",["Fuji Silhouettes","Clouds"]],
+  ["Origami Shapes",["Cranes","Boats","Geometric Folds"]],
+  ["Seasonal Botanicals",["Chrysanthemums","Maple Leaves"]],
+  ["Traditional Geometric",["Asanoha","Shippo","Seigaiha"]],
+  ["Zen Garden",["Raked Sand","Stones","Bonsai"]],
+  ["Dragons & Mythical",["Dragons","Foo Dogs"]],
+  ["Tea Ceremony",["Tea Bowls","Bamboo Whisks"]],
+  ["Lanterns & Festivals",["Paper Lanterns","Festival Fans"]]
+]},
+{c:"Moroccan & Arabesque", d:"Tilework, vine scrolls, and lantern glow.", t:[
+  ["Moroccan Tiles",["Zellige Patterns","Star Tiles"]],
+  ["Arabesque Vines",["Scrolling Vines","Palmettes"]],
+  ["Lanterns",["Moroccan Lanterns","Candle Holders"]],
+  ["Geometric Stars",["8-Point Stars","Interlocking Stars"]],
+  ["Henna Motifs",["Paisley","Floral Henna Patterns"]],
+  ["Desert Doors",["Arched Doors","Carved Panels"]],
+  ["Mosaic Patterns",["Tile Mosaics","Colorful Fragments"]],
+  ["Persian Rugs",["Medallion Rugs","Border Patterns"]],
+  ["Ornate Arches",["Horseshoe Arches","Keyhole Arches"]],
+  ["Spice Market",["Spice Jars","Woven Baskets"]],
+  ["Moroccan Florals",["Stylized Blooms","Vine Borders"]],
+  ["Calligraphy-Inspired Lines",["Flowing Script Shapes"]],
+  ["Tassels & Textiles",["Pom-pom Trim","Woven Rugs"]],
+  ["Domes & Minarets",["Dome Silhouettes","Towers"]],
+  ["Jewel Tones Motifs",["Gem Shapes","Ornate Borders"]]
+]},
+{c:"Scandinavian Folk", d:"Folk hearts, hygge, and northern symbols.", t:[
+  ["Folk Florals",["Kurbits Flowers","Tulip Motifs"]],
+  ["Nordic Animals",["Reindeer","Foxes","Owls"]],
+  ["Hearts & Stars",["Folk Hearts","Nordic Stars"]],
+  ["Dala Horses",["Painted Horses","Folk Icons"]],
+  ["Winter Nordic",["Snowflakes","Pine Sprigs"]],
+  ["Woven Textiles",["Rya Rug Patterns","Woven Stripes"]],
+  ["Folk Birds",["Doves","Roosters","Swallows"]],
+  ["Midsummer Motifs",["Flower Crowns","Ribbons"]],
+  ["Nordic Geometric",["Diamonds","Triangles","Crosses"]],
+  ["Cabin & Hygge",["Candles","Wool Blankets","Mugs"]],
+  ["Folk Borders",["Scalloped Trim","Vine Borders"]],
+  ["Runes & Symbols",["Rune Marks","Viking Symbols"]],
+  ["Forest Folklore",["Trolls","Forest Spirits"]],
+  ["Traditional Embroidery",["Cross-stitch Motifs","Folk Stitches"]],
+  ["Seasonal Folk Icons",["Sunflowers","Wheat Sheaves"]]
+]},
+{c:"Mexican Fiesta & Folk", d:"Papel picado color and Day of the Dead spirit.", t:[
+  ["Papel Picado",["Cut Paper Banners","Festive Flags"]],
+  ["Day of the Dead",["Sugar Skulls","Marigolds","Candles"]],
+  ["Talavera Tiles",["Painted Tile Patterns","Floral Tiles"]],
+  ["Cactus & Agave",["Cacti","Agave Plants"]],
+  ["Fiesta Colors",["Sombreros","Maracas","Pom-poms"]],
+  ["Folk Florals",["Mexican Roses","Bright Blooms"]],
+  ["Alebrijes",["Fantastical Creatures","Bright Patterns"]],
+  ["Textile Patterns",["Serape Stripes","Woven Textures"]],
+  ["Mariachi Motifs",["Guitars","Musical Notes"]],
+  ["Aztec & Maya",["Sun Stones","Pyramid Motifs"]],
+  ["Chili & Spice",["Chili Peppers","Spice Bundles"]],
+  ["Piñata & Celebration",["Piñatas","Confetti","Streamers"]],
+  ["Mexican Wildlife",["Parrots","Butterflies","Iguanas"]],
+  ["Folk Birds",["Doves","Roosters"]],
+  ["Milagros & Charms",["Heart Charms","Religious Icons"]]
+]},
+{c:"Butterfly & Insect", d:"Wings, antennae, and garden micro-life.", t:[
+  ["Butterflies",["Monarch","Swallowtail","Blue Morpho"]],
+  ["Moths",["Luna Moth","Sphinx Moth"]],
+  ["Bees",["Honeybees","Bumblebees"]],
+  ["Beetles",["Ladybugs","Stag Beetles"]],
+  ["Dragonflies",["Dragonflies","Damselflies"]],
+  ["Garden Bugs",["Ants","Caterpillars","Snails"]],
+  ["Insect Wings",["Wing Patterns","Vein Details"]],
+  ["Firefly Nights",["Fireflies","Glowing Trails"]],
+  ["Spiders & Webs",["Spiders","Woven Webs"]],
+  ["Insect Habitats",["Flowers","Leaves","Hives"]],
+  ["Pollination Scenes",["Bees on Flowers","Butterflies on Blooms"]],
+  ["Grasshoppers & Crickets",["Grasshoppers","Crickets"]],
+  ["Praying Mantis",["Mantises","Leaf Camouflage"]],
+  ["Vintage Entomology",["Specimen Style Bugs","Labels"]],
+  ["Rainbow Insects",["Iridescent Beetles","Colorful Wings"]]
+]},
+{c:"Bird & Feather", d:"Plumage, flight, and nesting detail.", t:[
+  ["Songbirds",["Robins","Sparrows","Finches"]],
+  ["Feathers",["Peacock Feathers","Owl Feathers"]],
+  ["Tropical Birds",["Toucans","Parrots","Macaws"]],
+  ["Birds of Prey",["Eagles","Hawks","Owls"]],
+  ["Water Birds",["Ducks","Swans","Herons"]],
+  ["Nesting Birds",["Nests","Eggs","Twigs"]],
+  ["Peacocks",["Peacock Plumage","Fanned Tails"]],
+  ["Hummingbirds",["Hummingbirds","Flowers"]],
+  ["Winter Birds",["Cardinals","Chickadees"]],
+  ["Exotic Plumage",["Bird of Paradise","Pheasants"]],
+  ["Bird Silhouettes",["Flying Birds","Perched Birds"]],
+  ["Vintage Ornithology",["Field Guide Style Birds"]],
+  ["Owls",["Barn Owls","Snowy Owls"]],
+  ["Flocking Birds",["Bird Formations","Migrating Flocks"]],
+  ["Birdhouses & Cages",["Birdhouses","Vintage Cages"]]
+]},
+{c:"Batik", d:"Wax-resist pattern names, dye techniques, and regional styles.", t:[
+  ["Classic Batik Patterns",["Parang Rusak","Kawung","Truntum","Sido Asih"]],
+  ["Mega Mendung Cloud Batik",["Cloud Layers","Cirebon Waves","Cloud Spirals"]],
+  ["Floral Batik",["Sekar Jagad","Bunga Tanjung","Batik Rose Motifs"]],
+  ["Animal Batik Motifs",["Batik Peacock","Batik Butterfly","Batik Fish"]],
+  ["Batik Border Designs",["Tumpal Border","Pinggiran Motif","Corner Medallions"]],
+  ["Malaysian Batik",["Batik Sarawak","Hibiscus Batik","Songket Batik Mix"]],
+  ["African Wax Print",["Ankara Prints","Adire Patterns","Kente-Inspired Batik"]],
+  ["Batik Dye Techniques",["Tie-Dye Circles","Wax Crackle Texture","Resist Lines"]],
+  ["Batik Color Palettes",["Indigo Wash","Soga Brown","Sogan Gradient"]],
+  ["Ceremonial Batik",["Batik Kraton","Royal Wedding Motifs","Batik Larangan"]],
+  ["Modern Abstract Batik",["Contemporary Wax Lines","Abstract Cloud Forms"]],
+  ["Batik Nature Motifs",["Batik Leaves","Batik Vines","Batik Bamboo"]],
+  ["Batik Geometric Repeats",["Ceplok Star","Nitik Dots","Kawung Circles"]],
+  ["Coastal Batik (Pesisir)",["Batik Pekalongan Florals","Batik Lasem Reds"]],
+  ["Batik Textile Applications",["Batik Sarong Patterns","Batik Scarf Borders","Batik Shirt Prints"]]
+]},
+{c:"Sweet Treats & Dessert", d:"Bakery cases and confectionery color.", t:[
+  ["Cupcakes & Cakes",["Cupcakes","Layer Cakes","Slices"]],
+  ["Candy",["Lollipops","Gumdrops","Candy Canes"]],
+  ["Ice Cream",["Cones","Sundaes","Scoops"]],
+  ["Cookies",["Gingerbread","Sugar Cookies","Chocolate Chip"]],
+  ["Donuts",["Sprinkled Donuts","Glazed Donuts"]],
+  ["Fruits & Pies",["Pies","Tarts","Fruit Slices"]],
+  ["Chocolate",["Chocolate Bars","Truffles","Cocoa"]],
+  ["Macarons",["Macarons","Pastel Shells"]],
+  ["Bakery Items",["Croissants","Bread Loaves"]],
+  ["Milkshakes & Drinks",["Milkshakes","Sodas","Straws"]],
+  ["Birthday Treats",["Balloons","Candles","Party Hats"]],
+  ["Marshmallows & S'mores",["Marshmallows","Graham Crackers"]],
+  ["Fruit Candy",["Gummy Bears","Fruit Slices Candy"]],
+  ["Cake Decorations",["Sprinkles","Frosting Swirls"]],
+  ["Whimsical Sweets",["Candy Houses","Lollipop Trees"]]
+]}
+];
+
+let activeCat = 0;
+let query = "";
+
+const sidebar = document.getElementById('sidebar');
+const main = document.getElementById('main');
+const searchmeta = document.getElementById('searchmeta');
+
+function totalThemeCount(){ return DATA.reduce((a,c)=>a+c.t.length,0); }
+
+function renderSidebar(){
+  sidebar.innerHTML = DATA.map((cat,i)=>`
+    <div class="cat-tab ${i===activeCat && !query ? 'active':''}" data-i="${i}">
+      <span>${cat.c}</span><span class="n">${cat.t.length}</span>
+    </div>`).join('');
+  sidebar.querySelectorAll('.cat-tab').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      activeCat = parseInt(el.dataset.i);
+      query = "";
+      document.getElementById('search').value = "";
+      renderAll();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+}
+
+function highlight(text, q){
+  if(!q) return text;
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx===-1) return text;
+  return text.slice(0,idx) + '<mark>' + text.slice(idx, idx+q.length) + '</mark>' + text.slice(idx+q.length);
+}
+
+function matchesQuery(str, q){
+  return str.toLowerCase().includes(q.toLowerCase());
+}
+
+function renderThemeCard(themeName, items, q){
+  const nameMatch = q && matchesQuery(themeName, q);
+  const chips = items.map(it=>{
+    const m = q && matchesQuery(it,q);
+    return `<span class="chip ${m?'mark':''}">${q ? highlight(it,q) : it}</span>`;
+  }).join('');
+  const copyPayload = encodeURIComponent(`${themeName}: ${items.join(', ')}`);
+  return `<div class="theme-card ${nameMatch?'mark':''}">
+    <div class="theme-head">
+      <div class="theme-name">${q ? highlight(themeName,q) : themeName}</div>
+      <button class="copy-btn" data-copy="${copyPayload}" title="Copy theme &amp; items">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span class="copy-label">Copy</span>
+      </button>
+    </div>
+    <div class="items">${chips}</div>
+  </div>`;
+}
+
+function renderMain(){
+  if(query){
+    // search mode: show matching themes across all categories
+    let results = [];
+    DATA.forEach(cat=>{
+      cat.t.forEach(([name, items])=>{
+        const catMatch = matchesQuery(cat.c, query);
+        const nameMatch = matchesQuery(name, query);
+        const itemMatch = items.some(it=>matchesQuery(it, query));
+        if(catMatch || nameMatch || itemMatch){
+          results.push({cat: cat.c, name, items});
+        }
+      });
+    });
+    searchmeta.textContent = `${results.length} matching theme${results.length===1?'':'s'} for "${query}"`;
+    if(results.length===0){
+      main.innerHTML = `<div style="color:var(--text-dim); padding:40px 0;">No matches. Try a broader term.</div>`;
+      return;
+    }
+    main.innerHTML = `
+      <div class="cat-header"><h2>Search Results</h2><span class="count">${results.length}</span></div>
+      <div class="theme-grid">
+        ${results.map(r=>`
+          <div>
+            <div class="theme-num" style="margin-bottom:2px;">${r.cat.toUpperCase()}</div>
+            ${renderThemeCard(r.name, r.items, query)}
+          </div>`).join('')}
+      </div>`;
+  } else {
+    searchmeta.textContent = "";
+    const cat = DATA[activeCat];
+    main.innerHTML = `
+      <div class="cat-header"><h2>${cat.c}</h2><span class="count">${cat.t.length} themes</span></div>
+      <div class="cat-desc">${cat.d}</div>
+      <div class="theme-grid">
+        ${cat.t.map(([name,items],i)=>`<div>
+          <div class="theme-num">THEME ${String(i+1).padStart(2,'0')}</div>
+          ${renderThemeCard(name, items, "")}
+        </div>`).join('')}
+      </div>`;
+  }
+}
+
+function renderAll(){
+  renderSidebar();
+  renderMain();
+}
+
+document.getElementById('search').addEventListener('input', (e)=>{
+  query = e.target.value.trim();
+  renderAll();
+});
+
+main.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.copy-btn');
+  if(!btn) return;
+  const text = decodeURIComponent(btn.dataset.copy);
+  const label = btn.querySelector('.copy-label');
+  const finish = (ok)=>{
+    btn.classList.toggle('copied', ok);
+    if(label) label.textContent = ok ? 'Copied' : 'Copy';
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      if(label) label.textContent = 'Copy';
+    }, 1400);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>finish(true)).catch(()=>finish(false));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); finish(true); } catch(err){ finish(false); }
+    document.body.removeChild(ta);
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
